@@ -420,8 +420,8 @@ export class CadViewerApp {
 
       if (this.enablePlugins) {
         // Dynamic import keeps plugin `/register` stubs out of the bare-viewer entry
-        const { registerPlugins } = await import('./register')
-        await registerPlugins(this.viewerPane)
+        const { registerLazyPlugins } = await import('./register')
+        registerLazyPlugins()
       }
 
       docManager.events.documentActivated.addEventListener(args => {
